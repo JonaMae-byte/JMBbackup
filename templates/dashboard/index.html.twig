@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello DashboardController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+    <h1><div class="container-fluid">
+<div class="row">
+<!-- Sidebar -->
+<div class="col-md-3 col-lg-2 sidebar">
+<img src = "SADlogo.png">
+<a href="#">Dashboard</a>
+<a href="#">Orders</a>
+<a href="#">Inventory</a>
+<a href="#">Design Uploads</a>
+<a href="#">Promos</a>
+<a href="#">Customers</a>
+<a href="#">Reports</a>
+<a href="#">Settings</a>
+</div>
+
+<!-- Navbar -->
+<div class="navbar">
+  <div class="search-box">
+    <input type="text" placeholder="Search...">
+  </div>
+  <div class="icons">
+    <div class="icon">
+      🔔
+      <span class="badge">3</span>
+    </div>
+    <div class="profile">
+      <img src="https://via.placeholder.com/150" alt="User">
+    </div>
+  </div>
+</div>
+
+
+<!-- Main Content -->
+<div class="col-md-9 col-lg-10 content">
+  <h1 class="mb-4">Dashboard Overview</h1>
+  
+  <div class="row g-4">
+    <!-- Total Orders -->
+    <div class="col-md-3">
+      <div class="card dashboard-card total-orders">
+        <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+        <h5>Total Orders</h5>
+        <h2>1,245</h2>
+        <p class="trend positive">▲ 15% this week</p>
+      </div>
+    </div>
+
+    <!-- Pending Orders -->
+    <div class="col-md-3">
+      <div class="card dashboard-card pending-orders">
+        <div class="card-icon"><i class="fas fa-clock"></i></div>
+        <h5>Pending Orders</h5>
+        <h2>38</h2>
+        <p class="trend negative">▼ 5% this week</p>
+      </div>
+    </div>
+
+    <!-- Low Stock Alerts -->
+    <div class="col-md-3">
+      <div class="card dashboard-card stock-alerts">
+        <div class="card-icon"><i class="fas fa-box-open"></i></div>
+        <h5>Low Stock Alerts</h5>
+        <h2>12</h2>
+        <p class="trend warning">⚠ Restock soon</p>
+      </div>
+    </div>
+
+    <!-- Revenue -->
+    <div class="col-md-3">
+      <div class="card dashboard-card revenue">
+        <div class="card-icon"><i class="fas fa-dollar-sign"></i></div>
+        <h5>Revenue</h5>
+        <h2>₱45,300</h2>
+        <p class="trend positive">▲ 22% this month</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+</div></h1>
+{% endblock %}
