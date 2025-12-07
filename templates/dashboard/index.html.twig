@@ -1,94 +1,768 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello DashboardController!{% endblock %}
+{% block title %}Dashboard | JMB Prints{% endblock %}
 
 {% block body %}
 <style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  font-family: "Poppins", "Segoe UI", sans-serif; 
+  background: linear-gradient(135deg, #e3f2fd 0%, #f5f6fa 100%);
+  color: #333; 
+  min-height: 100vh;
+}
 
-    <h1><div class="container-fluid">
-<div class="row">
-<!-- Sidebar -->
-<div class="col-md-3 col-lg-2 sidebar">
-<img src = "SADlogo.png">
-<a href="#">Dashboard</a>
-<a href="#">Orders</a>
-<a href="#">Inventory</a>
-<a href="#">Design Uploads</a>
-<a href="#">Promos</a>
-<a href="#">Customers</a>
-<a href="#">Reports</a>
-<a href="#">Settings</a>
-</div>
+/* 🧭 NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  box-shadow: 0 4px 20px rgba(0, 123, 255, 0.25);
+  z-index: 900;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand::before {
+  content: "🖨️";
+  font-size: 28px;
+}
+
+.navbar .search-box { 
+  flex: 1; 
+  max-width: 450px; 
+  margin: 0 30px;
+  position: relative;
+}
+
+.navbar .search-box input {
+  width: 100%;
+  padding: 12px 20px 12px 45px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.navbar .search-box input:focus {
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.navbar .search-box::before {
+  content: "🔍";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+
+.navbar .icons { 
+  display: flex; 
+  align-items: center; 
+  gap: 25px; 
+}
+
+/* 🔔 Notification */
+.notification-wrapper { 
+  position: relative; 
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.notification-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.notification-icon { 
+  font-size: 24px;
+  color: #fff;
+  position: relative;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.notification-badge {
+  position: absolute; 
+  top: -8px; 
+  right: -10px;
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  color: white; 
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px; 
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.notification-dropdown {
+  display: none; 
+  position: absolute; 
+  top: 50px; 
+  right: -20px;
+  background: white; 
+  width: 320px; 
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 16px; 
+  overflow: hidden; 
+  z-index: 999;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notification-dropdown.active { display: block; }
+
+.notification-dropdown h4 { 
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white; 
+  padding: 15px 20px; 
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.notification-dropdown ul { 
+  list-style: none; 
+  margin: 0; 
+  padding: 0; 
+  max-height: 280px; 
+  overflow-y: auto; 
+}
+
+.notification-dropdown ul li { 
+  padding: 15px 20px; 
+  border-bottom: 1px solid #f0f0f0; 
+  color: #444; 
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.notification-dropdown ul li:hover { 
+  background: #f0f7ff; 
+  cursor: pointer; 
+}
+
+.notification-dropdown ul li:last-child {
+  border-bottom: none;
+}
+
+/* 👤 Profile Dropdown */
+.profile-wrapper { 
+  position: relative; 
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.profile-wrapper:hover {
+  transform: scale(1.05);
+}
+
+.profile { 
+  width: 45px; 
+  height: 45px; 
+  border-radius: 50%; 
+  overflow: hidden; 
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.3s ease;
+}
+
+.profile:hover {
+  border-color: white;
+}
+
+.profile img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+}
+
+.profile-dropdown { 
+  display: none; 
+  position: absolute; 
+  top: 60px; 
+  right: 0; 
+  background: white; 
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); 
+  border-radius: 16px; 
+  width: 200px; 
+  overflow: hidden; 
+  z-index: 999;
+  animation: slideDown 0.3s ease;
+}
+
+.profile-dropdown.active { display: block; }
+
+.profile-dropdown ul { 
+  list-style: none; 
+  padding: 0; 
+  margin: 0; 
+}
+
+.profile-dropdown ul li { 
+  padding: 14px 20px; 
+  color: #444; 
+  font-size: 14px; 
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s ease;
+}
+
+.profile-dropdown ul li:hover { 
+  background: #f0f7ff; 
+  cursor: pointer; 
+}
+
+.profile-dropdown ul li:last-child {
+  border-bottom: none;
+}
+
+/* 🏠 Dashboard Content */
+.content {
+  margin-top: 100px;
+  padding: 30px 40px;
+}
+
+.content h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 30px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* 📊 Cards */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 123, 255, 0.08);
+  border: 1px solid rgba(0, 123, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.dashboard-card:hover { 
+  transform: translateY(-8px); 
+  box-shadow: 0 12px 40px rgba(0, 123, 255, 0.2); 
+}
+
+.dashboard-card .card-icon { 
+  font-size: 48px; 
+  margin-bottom: 15px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.dashboard-card h5 { 
+  font-size: 15px; 
+  color: #6b7280; 
+  margin-bottom: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dashboard-card h2 { 
+  font-size: 36px; 
+  font-weight: 700; 
+  color: #007bff;
+  margin-bottom: 8px;
+}
+
+.trend { 
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-top: 5px;
+}
+
+.trend.positive { 
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.trend.negative { 
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.trend.warning { 
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+/* Printing Schedule, Top Products, Calendar */
+.print-schedule, .top-products, .calendar {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 30px rgba(0, 123, 255, 0.08);
+  border: 1px solid rgba(0, 123, 255, 0.1);
+  margin-bottom: 30px;
+}
+
+.print-schedule h2, .top-products h2, .calendar h2 {
+  color: #007bff;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #007bff;
+  display: inline-block;
+}
+
+.schedule-table, .top-products-table { 
+  width: 100%; 
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.schedule-table th, .top-products-table th { 
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white; 
+  padding: 16px 12px; 
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.schedule-table th:first-child, .top-products-table th:first-child {
+  border-radius: 12px 0 0 0;
+}
+
+.schedule-table th:last-child, .top-products-table th:last-child {
+  border-radius: 0 12px 0 0;
+}
+
+.schedule-table td, .top-products-table td { 
+  padding: 16px 12px; 
+  border-bottom: 1px solid #f0f0f0; 
+  color: #444;
+  font-size: 14px;
+}
+
+.schedule-table tr:hover, .top-products-table tr:hover { 
+  background: #f0f7ff;
+  transition: background 0.2s ease;
+}
+
+.schedule-table tr:last-child td:first-child, .top-products-table tr:last-child td:first-child {
+  border-radius: 0 0 0 12px;
+}
+
+.schedule-table tr:last-child td:last-child, .top-products-table tr:last-child td:last-child {
+  border-radius: 0 0 12px 0;
+}
+
+.priority {
+  padding: 6px 14px; 
+  border-radius: 20px; 
+  font-weight: 600; 
+  font-size: 12px;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.priority.rush { 
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.priority.normal { 
+  background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-view, .btn-done { 
+  border: none; 
+  padding: 8px 16px; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 0 4px;
+}
+
+.btn-view { 
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.btn-done { 
+  background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-view:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+}
+
+.btn-done:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.dashboard-bottom { 
+  display: grid; 
+  grid-template-columns: 1.2fr 1fr; 
+  gap: 30px; 
+}
+
+@media(max-width: 992px) { 
+  .dashboard-bottom { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+.calendar iframe { 
+  width: 100%; 
+  height: 450px; 
+  border: none; 
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Popup */
+#viewPopup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  text-align: left;
+  width: 380px;
+  animation: popupFadeIn 0.3s ease;
+}
+
+@keyframes popupFadeIn {
+  from { opacity: 0; transform: translate(-50%, -45%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+#viewPopup h3 {
+  color: #007bff;
+  margin-bottom: 20px;
+  font-size: 22px;
+  text-align: center;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e3f2fd;
+}
+
+#popupContent {
+  margin: 20px 0;
+  line-height: 1.8;
+  color: #444;
+  font-size: 14px;
+}
+
+#popupContent strong {
+  color: #007bff;
+  display: inline-block;
+  min-width: 100px;
+}
+
+#viewPopup button {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+#viewPopup button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+    height: 65px;
+  }
+  
+  .navbar-brand {
+    font-size: 18px;
+  }
+  
+  .navbar .search-box {
+    max-width: 250px;
+    margin: 0 15px;
+  }
+  
+  .content {
+    padding: 20px;
+    margin-top: 85px;
+  }
+  
+  .content h1 {
+    font-size: 24px;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 
 <!-- Navbar -->
 <div class="navbar">
-  <div class="search-box">
-    <input type="text" placeholder="Search...">
-  </div>
+  <div class="navbar-brand">Welcome Admin,</div>
+  <div class="search-box"><input type="text" placeholder="Search anything..."></div>
   <div class="icons">
-    <div class="icon">
-      🔔
-      <span class="badge">3</span>
-    </div>
-    <div class="profile">
-      <img src="https://via.placeholder.com/150" alt="User">
-    </div>
-  </div>
-</div>
-
-
-<!-- Main Content -->
-<div class="col-md-9 col-lg-10 content">
-  <h1 class="mb-4">Dashboard Overview</h1>
-  
-  <div class="row g-4">
-    <!-- Total Orders -->
-    <div class="col-md-3">
-      <div class="card dashboard-card total-orders">
-        <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
-        <h5>Total Orders</h5>
-        <h2>1,245</h2>
-        <p class="trend positive">▲ 15% this week</p>
+    <div class="notification-wrapper" id="notifWrapper">
+      <div class="notification-icon">🔔</div>
+      <span class="notification-badge">3</span>
+      <div class="notification-dropdown" id="notifDropdown">
+        <h4>Notifications</h4>
+        <ul>
+          <li>🛍 New order placed #12345</li>
+          <li>🎨 New design uploaded by user</li>
+          <li>⚠ Low stock: Black T-shirt (Size M)</li>
+        </ul>
       </div>
     </div>
-
-    <!-- Pending Orders -->
-    <div class="col-md-3">
-      <div class="card dashboard-card pending-orders">
-        <div class="card-icon"><i class="fas fa-clock"></i></div>
-        <h5>Pending Orders</h5>
-        <h2>38</h2>
-        <p class="trend negative">▼ 5% this week</p>
-      </div>
-    </div>
-
-    <!-- Low Stock Alerts -->
-    <div class="col-md-3">
-      <div class="card dashboard-card stock-alerts">
-        <div class="card-icon"><i class="fas fa-box-open"></i></div>
-        <h5>Low Stock Alerts</h5>
-        <h2>12</h2>
-        <p class="trend warning">⚠ Restock soon</p>
-      </div>
-    </div>
-
-    <!-- Revenue -->
-    <div class="col-md-3">
-      <div class="card dashboard-card revenue">
-        <div class="card-icon"><i class="fas fa-dollar-sign"></i></div>
-        <h5>Revenue</h5>
-        <h2>₱45,300</h2>
-        <p class="trend positive">▲ 22% this month</p>
+    <div class="profile-wrapper" id="profileWrapper">
+      <div class="profile"><img src="{{ asset('SADlogo.png') }}" alt="User"></div>
+      <div class="profile-dropdown" id="profileDropdown">
+        <ul>
+          <li>👤 Edit Profile</li>
+          <li>⚙ Account Settings</li>
+          <li>🚪 Logout</li>
+        </ul>
       </div>
     </div>
   </div>
 </div>
 
+<!-- Dashboard Content -->
+<div class="content">
+  <h1>Dashboard Overview</h1>
+  <div class="dashboard-grid">
+    <div class="dashboard-card total-orders">
+      <div class="card-icon">🛒</div>
+      <h5>Total Orders</h5>
+      <h2>1,245</h2>
+      <p class="trend positive">▲ 15% this week</p>
+    </div>
+    <div class="dashboard-card pending-orders">
+      <div class="card-icon">⏳</div>
+      <h5>Pending Orders</h5>
+      <h2>38</h2>
+      <p class="trend negative">▼ 5% this week</p>
+    </div>
+    <div class="dashboard-card stock-alerts">
+      <div class="card-icon">📦</div>
+      <h5>Low Stock Alerts</h5>
+      <h2>12</h2>
+      <p class="trend warning">⚠ Restock soon</p>
+    </div>
+    <div class="dashboard-card revenue">
+      <div class="card-icon">💰</div>
+      <h5>Revenue</h5>
+      <h2>₱45,300</h2>
+      <p class="trend positive">▲ 22% this month</p>
+    </div>
+  </div>
 
+  <!-- Printing Schedule -->
+  <section class="print-schedule">
+    <h2>🖨 Printing Schedule</h2>
+    <table class="schedule-table" id="scheduleTable">
+      <thead>
+        <tr>
+          <th>Order ID</th><th>Customer</th><th>Design</th><th>Priority</th><th>Deadline</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-id="1023" class="rush">
+          <td>#1023</td><td>Maria Lopez</td><td>Summer Drifit</td><td><span class="priority rush">RUSH</span></td>
+          <td>Oct 12, 2025</td><td class="status">Pending</td>
+          <td class="actions"><button class="btn-view">👁 View</button><button class="btn-done">✅ Done</button></td>
+        </tr>
+        <tr data-id="1024">
+          <td>#1024</td><td>Juan Dela Cruz</td><td>Family Reunion Shirt</td><td><span class="priority normal">Normal</span></td>
+          <td>Oct 15, 2025</td><td class="status">Pending</td>
+          <td class="actions"><button class="btn-view">👁 View</button><button class="btn-done">✅ Done</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
+  <!-- Popup -->
+  <div id="viewPopup">
+    <h3>📦 Order Details</h3>
+    <p id="popupContent"></p>
+    <button onclick='document.getElementById("viewPopup").style.display="none"'>Close</button>
+  </div>
 
-</div></h1>
+  <!-- Top Products + Calendar -->
+  <div class="dashboard-bottom">
+    <section class="top-products">
+      <h2>🛍️ Top Products / Designs</h2>
+      <table class="top-products-table">
+        <thead><tr><th>Product Name</th><th>Orders This Week</th></tr></thead>
+        <tbody>
+          <tr><td>JMB Logo Shirt</td><td>25</td></tr>
+          <tr><td>Family Reunion Mug</td><td>10</td></tr>
+          <tr><td>Couple Dri-Fit Shirt</td><td>8</td></tr>
+          <tr><td>Birthday Souvenir Keychain</td><td>6</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="calendar">
+      <h2>🗓️ Printing Calendar</h2>
+      <iframe src="https://calendar.google.com/calendar/embed?src=en.philippine%23holiday%40group.v.calendar.google.com&ctz=Asia%2FManila&hl=en"></iframe>
+    </section>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const notifWrapper = document.getElementById("notifWrapper");
+  const notifDropdown = document.getElementById("notifDropdown");
+  const profileWrapper = document.getElementById("profileWrapper");
+  const profileDropdown = document.getElementById("profileDropdown");
+  const notifBadge = document.querySelector(".notification-badge");
+
+  notifBadge.innerText = "3";
+  notifBadge.style.display = "inline-block";
+
+  notifWrapper.addEventListener("click", function (e) {
+    e.stopPropagation();
+    notifDropdown.classList.toggle("active");
+    profileDropdown.classList.remove("active");
+    notifBadge.style.display = "none";
+  });
+  profileWrapper.addEventListener("click", function (e) {
+    e.stopPropagation();
+    profileDropdown.classList.toggle("active");
+    notifDropdown.classList.remove("active");
+  });
+  document.addEventListener("click", function () {
+    notifDropdown.classList.remove("active");
+    profileDropdown.classList.remove("active");
+  });
+
+  const scheduleTable = document.getElementById("scheduleTable");
+  const popup = document.getElementById("viewPopup");
+  const popupContent = document.getElementById("popupContent");
+
+  scheduleTable.addEventListener("click", function(e){
+    const target = e.target;
+    const row = target.closest("tr");
+    if(!row) return;
+
+    if(target.classList.contains("btn-view")){
+      const orderId = row.children[0].innerText;
+      const customer = row.children[1].innerText;
+      const design = row.children[2].innerText;
+      const priority = row.children[3].innerText;
+      const deadline = row.children[4].innerText;
+      const status = row.children[5].innerText;
+
+      popupContent.innerHTML = `
+        <strong>Order ID:</strong> ${orderId}<br>
+        <strong>Customer:</strong> ${customer}<br>
+        <strong>Design:</strong> ${design}<br>
+        <strong>Priority:</strong> ${priority}<br>
+        <strong>Deadline:</strong> ${deadline}<br>
+        <strong>Status:</strong> ${status}
+      `;
+      popup.style.display="block";
+    }
+
+    if(target.classList.contains("btn-done")){
+      const statusCell = row.querySelector(".status");
+      statusCell.innerHTML = "✅ Completed";
+      statusCell.style.color="#28a745";
+      target.disabled=true;
+      target.style.background="#ccc";
+      target.style.cursor="not-allowed";
+    }
+  });
+
+  const searchInput = document.querySelector(".navbar .search-box input");
+  const dashboardCards = document.querySelectorAll(".dashboard-grid .dashboard-card");
+
+  searchInput.addEventListener("input", function () {
+    const query = this.value.toLowerCase().trim();
+    dashboardCards.forEach(card => {
+      const title = card.querySelector("h5").innerText.toLowerCase();
+      const value = card.querySelector("h2").innerText.toLowerCase();
+      card.style.display = title.includes(query) || value.includes(query) ? "block" : "none";
+    });
+  });
+});
+</script>
 {% endblock %}
