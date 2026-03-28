@@ -2,48 +2,49 @@
 
 namespace App\Controller;
 
+use App\Entity\Order;
+use App\Repository\OrderRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class OrdersController extends AbstractController
 {
-    #[Route('/orders', name: 'orders')]
-    public function index(): Response
-    {
-        // Temporary static orders
-        $orders = [
-            ['id' => 1023, 'customer' => 'Maria Lopez', 'design' => 'Summer Dri-Fit Shirt', 'qty' => 25, 'priority' => 'RUSH', 'status' => 'Pending'],
-            ['id' => 1024, 'customer' => 'Juan Dela Cruz', 'design' => 'Family Reunion Mug', 'qty' => 10, 'priority' => 'Normal', 'status' => 'Printing'],
-        ];
-
-        return $this->render('orders/index.html.twig', [
-            'orders' => $orders,
-        ]);
-    }
-
     #[Route('/orders/{id}/process', name: 'order_process')]
-    public function process(int $id): Response
+    public function process(Order $order, EntityManagerInterface $em): Response
     {
-        // Temporary success message
-        $this->addFlash('success', "Order #$id is now being processed ⚙️");
-        return $this->redirectToRoute('orders');
+        $order->setStatus('Processing');
+        $em->flush();
+
+        return $this->redirectToRoute('orders_index');
     }
 
     #[Route('/orders/{id}/done', name: 'order_done')]
-    public function done(int $id): Response
+    public function done(Order $order, EntityManagerInterface $em): Response
     {
-        // Temporary success message
-        $this->addFlash('success', "Order #$id marked as Completed ✅");
-        return $this->redirectToRoute('orders');
+        $order->setStatus('Completed');
+        $em->flush();
+
+        return $this->redirectToRoute('orders_index');
     }
 
-    #[Route('/orders/{id}/view', name: 'order_view')]
-    public function view(int $id): Response
+    #[Route('/orders/{id}/cancel', name: 'order_cancel')]
+    public function cancel(Order $order, EntityManagerInterface $em): Response
     {
-        // Temporary simple view (for now)
-        return $this->render('orders/view.html.twig', [
-            'order_id' => $id,
+        $order->setStatus('Cancelled');
+        $em->flush();
+
+        return $this->redirectToRoute('orders_index');
+    }
+
+    #[Route('/orders', name: 'orders_index')]
+    public function index(OrderRepository $orderRepo): Response
+    {
+        $orders = $orderRepo->findBy([], ['createdAt' => 'DESC']);
+
+        return $this->render('orders/index.html.twig', [
+            'orders' => $orders
         ]);
     }
 }

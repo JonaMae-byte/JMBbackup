@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Product;
+use App\Entity\ActivityLog;
 use App\Form\ProductType;
 use App\Repository\ProductRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -10,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 
 #[Route('/product')]
 final class ProductController extends AbstractController
@@ -23,6 +25,7 @@ final class ProductController extends AbstractController
     }
 
     #[Route('/new', name: 'app_product_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_STAFF')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $product = new Product();
@@ -30,10 +33,25 @@ final class ProductController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            // Persist product
             $entityManager->persist($product);
+            $entityManager->flush();  // generates product ID
+
+            // LOG ACTIVITY
+            $log = new ActivityLog();
+            $log->setAction('Create Product');
+            $log->setDetails(
+                'Product created: ' . $product->getName() .
+                ' (ID: ' . $product->getId() . ')'
+            );
+            $log->setUser($this->getUser()?->getUserIdentifier() ?? 'Unknown');
+            $log->setCreatedAt(new \DateTimeImmutable());
+
+            $entityManager->persist($log);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_product_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_product_index');
         }
 
         return $this->render('product/new.html.twig', [
@@ -51,15 +69,31 @@ final class ProductController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_product_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_STAFF')]
     public function edit(Request $request, Product $product, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(ProductType::class, $product);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            // No persist needed because Product is already managed
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_product_index', [], Response::HTTP_SEE_OTHER);
+            // LOG ACTIVITY
+            $log = new ActivityLog();
+            $log->setAction('Edit Product');
+            $log->setDetails(
+                'Product updated: ' . $product->getName() .
+                ' (ID: ' . $product->getId() . ')'
+            );
+            $log->setUser($this->getUser()?->getUserIdentifier() ?? 'Unknown');
+            $log->setCreatedAt(new \DateTimeImmutable());
+
+            $entityManager->persist($log);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_product_index');
         }
 
         return $this->render('product/edit.html.twig', [
@@ -69,13 +103,29 @@ final class ProductController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_product_delete', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Product $product, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$product->getId(), $request->getPayload()->getString('_token'))) {
+
+            // LOG BEFORE DELETE
+            $log = new ActivityLog();
+            $log->setAction('Delete Product');
+            $log->setDetails(
+                'Deleted product: ' . $product->getName() .
+                ' (ID: ' . $product->getId() . ')'
+            );
+            $log->setUser($this->getUser()?->getEmail() ?? $this->getUser()?->getUsername() ?? 'Unknown');
+            $log->setCreatedAt(new \DateTimeImmutable());
+            $entityManager->persist($log);
+
+            // DELETE PRODUCT
             $entityManager->remove($product);
+
+            // single flush (delete + log)
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_product_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_product_index');
     }
 }

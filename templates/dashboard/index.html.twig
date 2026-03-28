@@ -14,235 +14,268 @@ body {
 
 /* 🧭 NAVBAR */
 .navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 75px;
-  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 40px;
-  box-shadow: 0 4px 20px rgba(0, 123, 255, 0.25);
-  z-index: 900;
-  backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg, #005b96 0%, #007bff 100%);
+    padding: 16px 40px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.navbar-brand {
-  font-size: 24px;
-  font-weight: 700;
-  color: white;
-  letter-spacing: -0.5px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
 }
 
-.navbar-brand::before {
-  content: "🖨️";
-  font-size: 28px;
+.nav-logo:hover {
+    transform: scale(1.05);
+    color: white;
 }
 
-.navbar .search-box { 
-  flex: 1; 
-  max-width: 450px; 
-  margin: 0 30px;
-  position: relative;
+.nav-logo i {
+    color: white;
 }
 
-.navbar .search-box input {
-  width: 100%;
-  padding: 12px 20px 12px 45px;
-  border-radius: 25px;
-  border: none;
-  outline: none;
-  font-size: 15px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
 }
 
-.navbar .search-box input:focus {
-  background: white;
-  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+.nav-cart-link {
+    position: relative;
+    font-size: 24px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
 }
 
-.navbar .search-box::before {
-  content: "🔍";
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 18px;
+.nav-cart-link:hover {
+    color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
 }
 
-.navbar .icons { 
-  display: flex; 
-  align-items: center; 
-  gap: 25px; 
+.nav-cart-link.active i {
+    color: white;
 }
 
-/* 🔔 Notification */
-.notification-wrapper { 
-  position: relative; 
-  cursor: pointer;
-  transition: transform 0.2s ease;
+.nav-cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+    border-radius: 50%;
+    min-width: 22px;
+    height: 22px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
 }
 
-.notification-wrapper:hover {
-  transform: scale(1.1);
+.profile-menu {
+    position: relative;
 }
 
-.notification-icon { 
-  font-size: 24px;
-  color: #fff;
-  position: relative;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.notification-badge {
-  position: absolute; 
-  top: -8px; 
-  right: -10px;
-  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
-  color: white; 
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 7px; 
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.4);
-  animation: pulse 2s infinite;
+.profile-trigger:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+.profile-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
 }
 
-.notification-dropdown {
-  display: none; 
-  position: absolute; 
-  top: 50px; 
-  right: -20px;
-  background: white; 
-  width: 320px; 
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-  border-radius: 16px; 
-  overflow: hidden; 
-  z-index: 999;
-  animation: slideDown 0.3s ease;
+.profile-name {
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
 }
 
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+.profile-name i {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
 }
 
-.notification-dropdown.active { display: block; }
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    background: white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: 200px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    animation: dropdownFade 0.3s ease-out;
+    z-index: 5000;
 
-.notification-dropdown h4 { 
-  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-  color: white; 
-  padding: 15px 20px; 
-  font-size: 16px;
-  font-weight: 600;
 }
 
-.notification-dropdown ul { 
-  list-style: none; 
-  margin: 0; 
-  padding: 0; 
-  max-height: 280px; 
-  overflow-y: auto; 
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.notification-dropdown ul li { 
-  padding: 15px 20px; 
-  border-bottom: 1px solid #f0f0f0; 
-  color: #444; 
-  font-size: 14px;
-  transition: background 0.2s ease;
+.profile-menu:hover .profile-dropdown {
+    display: block;
 }
 
-.notification-dropdown ul li:hover { 
-  background: #f0f7ff; 
-  cursor: pointer; 
+.profile-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
 }
 
-.notification-dropdown ul li:last-child {
-  border-bottom: none;
+.profile-dropdown a:hover {
+    background: #f8f9fa;
+    color: #007bff;
+    padding-left: 24px;
 }
 
-/* 👤 Profile Dropdown */
-.profile-wrapper { 
-  position: relative; 
-  cursor: pointer;
-  transition: transform 0.2s ease;
+.profile-dropdown a i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
 }
 
-.profile-wrapper:hover {
-  transform: scale(1.05);
+.divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 6px 0;
 }
 
-.profile { 
-  width: 45px; 
-  height: 45px; 
-  border-radius: 50%; 
-  overflow: hidden; 
-  border: 3px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-  transition: border-color 0.3s ease;
+.logout {
+    color: #dc3545 !important;
 }
 
-.profile:hover {
-  border-color: white;
+.logout:hover {
+    background: #fee !important;
+    color: #dc3545 !important;
 }
 
-.profile img { 
-  width: 100%; 
-  height: 100%; 
-  object-fit: cover; 
+/* ========= CART PAGE STYLES ========= */
+.cart-container {
+    padding: 32px;
+    padding-top: 110px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-.profile-dropdown { 
-  display: none; 
-  position: absolute; 
-  top: 60px; 
-  right: 0; 
-  background: white; 
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); 
-  border-radius: 16px; 
-  width: 200px; 
-  overflow: hidden; 
-  z-index: 999;
-  animation: slideDown 0.3s ease;
+/* ========= PAGE HEADER ========= */
+.cart-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 24px 32px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    animation: fadeInUp 0.6s ease-out;
 }
 
-.profile-dropdown.active { display: block; }
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 
-.profile-dropdown ul { 
-  list-style: none; 
-  padding: 0; 
-  margin: 0; 
 }
 
-.profile-dropdown ul li { 
-  padding: 14px 20px; 
-  color: #444; 
-  font-size: 14px; 
-  border-bottom: 1px solid #f0f0f0;
-  transition: background 0.2s ease;
-}
+@media (max-width: 768px) {
+    .customer-navbar {
+        padding: 12px 20px;
+    }
 
-.profile-dropdown ul li:hover { 
-  background: #f0f7ff; 
-  cursor: pointer; 
-}
+    .nav-logo {
+        font-size: 18px;
+    }
 
-.profile-dropdown ul li:last-child {
-  border-bottom: none;
-}
+    .nav-actions {
+        gap: 20px;
+    }
+
+    .cart-container {
+        padding: 20px;
+        padding-top: 90px;
+    }
+
+    .cart-header {
+        padding: 20px;
+    }
+
+    .cart-header h1 {
+        font-size: 24px;
+    }
+
+    .cart-content {
+        padding: 20px;
+    }
+
+    .total-amount {
+        font-size: 24px;
+    }
+
+}    
 
 /* 🏠 Dashboard Content */
 .content {
@@ -544,6 +577,47 @@ body {
   box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
 }
 
+/* SEARCH BOX - MOVED OUTSIDE MEDIA QUERY */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 8px 14px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: white;
+    width: 220px;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.search-box i {
+    color: white;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+/* Then your media query starts here */
+@media(max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+    height: 65px;
+  }
+  /* ... rest of mobile styles ... */
+}
+
+
+
 /* Responsive */
 @media(max-width: 768px) {
   .navbar {
@@ -572,66 +646,70 @@ body {
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
+
+  
+
+
+
 }
 </style>
 
 <!-- Navbar -->
 <div class="navbar">
-  <div class="navbar-brand">Welcome Admin,</div>
-  <div class="search-box"><input type="text" placeholder="Search anything..."></div>
-  <div class="icons">
-    <div class="notification-wrapper" id="notifWrapper">
-      <div class="notification-icon">🔔</div>
-      <span class="notification-badge">3</span>
-      <div class="notification-dropdown" id="notifDropdown">
-        <h4>Notifications</h4>
-        <ul>
-          <li>🛍 New order placed #12345</li>
-          <li>🎨 New design uploaded by user</li>
-          <li>⚠ Low stock: Black T-shirt (Size M)</li>
-        </ul>
+  <a href="#" class="nav-logo"><i class="fas fa-print"></i> JMB Prints</a>
+
+<!--
+  <div class="nav-actions">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input id="globalSearch" type="text" placeholder="Search anything...">
+    </div> -->
+
+    <div class="profile-menu">
+      <div class="profile-trigger">
+        <div class="profile-avatar">{{ app.user.username|default('A')|slice(0,1)|upper }}</div>
+        <div class="profile-name">{{ app.user.username|default('Admin') }} <i class="fas fa-chevron-down"></i></div>
       </div>
-    </div>
-    <div class="profile-wrapper" id="profileWrapper">
-      <div class="profile"><img src="{{ asset('SADlogo.png') }}" alt="User"></div>
-      <div class="profile-dropdown" id="profileDropdown">
-        <ul>
-          <li>👤 Edit Profile</li>
-          <li>⚙ Account Settings</li>
-          <li>🚪 Logout</li>
-        </ul>
+      <div class="profile-dropdown">
+        <a href="#"><i class="fas fa-user"></i> Profile</a>
+        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        <div class="divider"></div>
+        <a href="{{ path('app_logout') }}" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Dashboard Content -->
 <div class="content">
   <h1>Dashboard Overview</h1>
+
   <div class="dashboard-grid">
     <div class="dashboard-card total-orders">
       <div class="card-icon">🛒</div>
       <h5>Total Orders</h5>
-      <h2>1,245</h2>
-      <p class="trend positive">▲ 15% this week</p>
+      <h2 id="totalOrders">{{ totalOrders|default(0) }}</h2>
+      <p class="trend positive" id="totalOrdersTrend">Live</p>
     </div>
+
     <div class="dashboard-card pending-orders">
       <div class="card-icon">⏳</div>
       <h5>Pending Orders</h5>
-      <h2>38</h2>
-      <p class="trend negative">▼ 5% this week</p>
+      <h2 id="pendingOrders">{{ pendingOrders|default(0) }}</h2>
+      <p class="trend negative" id="pendingTrend">—</p>
     </div>
+
     <div class="dashboard-card stock-alerts">
       <div class="card-icon">📦</div>
       <h5>Low Stock Alerts</h5>
-      <h2>12</h2>
-      <p class="trend warning">⚠ Restock soon</p>
+      <h2 id="lowStockCount">{{ lowStockCount|default(0) }}</h2>
+      <p class="trend warning" id="lowStockNote">Threshold: {{ lowStockThreshold|default(10) }}</p>
     </div>
+
     <div class="dashboard-card revenue">
       <div class="card-icon">💰</div>
       <h5>Revenue</h5>
-      <h2>₱45,300</h2>
-      <p class="trend positive">▲ 22% this month</p>
+      <h2 id="revenue">₱{{ revenue is defined ? revenue|number_format(2,'.',',') : '0.00' }}</h2>
+      <p class="trend positive" id="revenueTrend">Realtime</p>
     </div>
   </div>
 
@@ -641,128 +719,198 @@ body {
     <table class="schedule-table" id="scheduleTable">
       <thead>
         <tr>
-          <th>Order ID</th><th>Customer</th><th>Design</th><th>Priority</th><th>Deadline</th><th>Status</th><th>Actions</th>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Status</th>
+          <th>Created At</th>
+          <th>Actions</th>
         </tr>
       </thead>
-      <tbody>
-        <tr data-id="1023" class="rush">
-          <td>#1023</td><td>Maria Lopez</td><td>Summer Drifit</td><td><span class="priority rush">RUSH</span></td>
-          <td>Oct 12, 2025</td><td class="status">Pending</td>
-          <td class="actions"><button class="btn-view">👁 View</button><button class="btn-done">✅ Done</button></td>
-        </tr>
-        <tr data-id="1024">
-          <td>#1024</td><td>Juan Dela Cruz</td><td>Family Reunion Shirt</td><td><span class="priority normal">Normal</span></td>
-          <td>Oct 15, 2025</td><td class="status">Pending</td>
-          <td class="actions"><button class="btn-view">👁 View</button><button class="btn-done">✅ Done</button></td>
-        </tr>
+      <tbody id="scheduleBody">
+        {% for order in printingSchedule %}
+          <tr data-id="{{ order.id }}">
+            <td>#{{ order.id }}</td>
+            <td>{{ order.customerName }}</td>
+            <td>
+              <ul style="list-style:none;padding:0;margin:0;">
+                {% for item in order.items %}
+                  <li>{{ item.productName }} × {{ item.qty }} — ₱{{ item.subtotal|number_format(2,'.',',') }}</li>
+                {% endfor %}
+              </ul>
+            </td>
+            <td class="status">{{ order.status }}</td>
+            <td>{{ order.createdAt }}</td>
+            <td class="actions"><button class="btn-view">👁 View</button></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center">No active orders</td></tr>
+        {% endfor %}
       </tbody>
     </table>
   </section>
 
-  <!-- Popup -->
-  <div id="viewPopup">
-    <h3>📦 Order Details</h3>
-    <p id="popupContent"></p>
-    <button onclick='document.getElementById("viewPopup").style.display="none"'>Close</button>
-  </div>
+  <!-- Top Products -->
+  <section class="top-products">
+    <h2>🛍️ Top Products / Designs</h2>
+    <table class="top-products-table" id="topProductsTable">
+      <thead><tr><th>Product Name</th><th>Orders</th><th>Revenue</th></tr></thead>
+      <tbody id="topProductsBody">
+        {% for p in topProducts %}
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.ordersCount }}</td>
+            <td>₱{{ p.revenue|number_format(2,'.',',') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="3" class="text-center">No product sales yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
 
-  <!-- Top Products + Calendar -->
-  <div class="dashboard-bottom">
-    <section class="top-products">
-      <h2>🛍️ Top Products / Designs</h2>
-      <table class="top-products-table">
-        <thead><tr><th>Product Name</th><th>Orders This Week</th></tr></thead>
-        <tbody>
-          <tr><td>JMB Logo Shirt</td><td>25</td></tr>
-          <tr><td>Family Reunion Mug</td><td>10</td></tr>
-          <tr><td>Couple Dri-Fit Shirt</td><td>8</td></tr>
-          <tr><td>Birthday Souvenir Keychain</td><td>6</td></tr>
-        </tbody>
-      </table>
-    </section>
-    <section class="calendar">
-      <h2>🗓️ Printing Calendar</h2>
-      <iframe src="https://calendar.google.com/calendar/embed?src=en.philippine%23holiday%40group.v.calendar.google.com&ctz=Asia%2FManila&hl=en"></iframe>
-    </section>
-  </div>
+  <!-- Low Stock Details (collapsible / summary) -->
+  <section class="low-stocks">
+    <h2>⚠ Low Stock Details</h2>
+    <table class="top-products-table">
+      <thead><tr><th>Product</th><th>Quantity</th></tr></thead>
+      <tbody id="lowStocksBody">
+        {% for s in lowStocks %}
+          <tr>
+            <td>{{ s.productName }}</td>
+            <td>{{ s.quantity }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="2" class="text-center">No low stock items</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Dashboard Bottom Section -->
+<div class="dashboard-bottom">
+
+  <!-- Calendar -->
+  <section class="calendar">
+    <h2>📅 Real-Time Calendar</h2>
+    <iframe 
+      src="https://calendar.google.com/calendar/embed?src=YOUR_CALENDAR_LINK&ctz=Asia%2FManila" 
+      style="border: 0" 
+      frameborder="0" 
+      scrolling="no">
+    </iframe>
+  </section>
+
 </div>
 
+
+</div>
+
+<!-- Popup -->
+<div id="viewPopup" style="display:none;">
+  <h3>📦 Order Details</h3>
+  <div id="popupContent"></div>
+  <button onclick='document.getElementById("viewPopup").style.display="none"'>Close</button>
+</div>
+
+{% block scripts %}
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const notifWrapper = document.getElementById("notifWrapper");
-  const notifDropdown = document.getElementById("notifDropdown");
-  const profileWrapper = document.getElementById("profileWrapper");
-  const profileDropdown = document.getElementById("profileDropdown");
-  const notifBadge = document.querySelector(".notification-badge");
+/**
+ * Poller: fetch /dashboard/stats every 10 seconds and update the DOM
+ * The endpoint returns JSON shaped like the array returned by computeStats()
+ */
+const POLL_INTERVAL = 10000; // 10s
+let pollTimer = null;
 
-  notifBadge.innerText = "3";
-  notifBadge.style.display = "inline-block";
+function updateDashboardFromJson(data) {
+  document.getElementById('totalOrders').innerText = data.totalOrders ?? 0;
+  document.getElementById('pendingOrders').innerText = data.pendingOrders ?? 0;
+  document.getElementById('lowStockCount').innerText = data.lowStockCount ?? 0;
+  document.getElementById('lowStockNote').innerText = 'Threshold: ' + (data.lowStockThreshold ?? 10);
+  document.getElementById('revenue').innerText = '₱' + Number(data.revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  notifWrapper.addEventListener("click", function (e) {
-    e.stopPropagation();
-    notifDropdown.classList.toggle("active");
-    profileDropdown.classList.remove("active");
-    notifBadge.style.display = "none";
-  });
-  profileWrapper.addEventListener("click", function (e) {
-    e.stopPropagation();
-    profileDropdown.classList.toggle("active");
-    notifDropdown.classList.remove("active");
-  });
-  document.addEventListener("click", function () {
-    notifDropdown.classList.remove("active");
-    profileDropdown.classList.remove("active");
-  });
-
-  const scheduleTable = document.getElementById("scheduleTable");
-  const popup = document.getElementById("viewPopup");
-  const popupContent = document.getElementById("popupContent");
-
-  scheduleTable.addEventListener("click", function(e){
-    const target = e.target;
-    const row = target.closest("tr");
-    if(!row) return;
-
-    if(target.classList.contains("btn-view")){
-      const orderId = row.children[0].innerText;
-      const customer = row.children[1].innerText;
-      const design = row.children[2].innerText;
-      const priority = row.children[3].innerText;
-      const deadline = row.children[4].innerText;
-      const status = row.children[5].innerText;
-
-      popupContent.innerHTML = `
-        <strong>Order ID:</strong> ${orderId}<br>
-        <strong>Customer:</strong> ${customer}<br>
-        <strong>Design:</strong> ${design}<br>
-        <strong>Priority:</strong> ${priority}<br>
-        <strong>Deadline:</strong> ${deadline}<br>
-        <strong>Status:</strong> ${status}
-      `;
-      popup.style.display="block";
-    }
-
-    if(target.classList.contains("btn-done")){
-      const statusCell = row.querySelector(".status");
-      statusCell.innerHTML = "✅ Completed";
-      statusCell.style.color="#28a745";
-      target.disabled=true;
-      target.style.background="#ccc";
-      target.style.cursor="not-allowed";
-    }
-  });
-
-  const searchInput = document.querySelector(".navbar .search-box input");
-  const dashboardCards = document.querySelectorAll(".dashboard-grid .dashboard-card");
-
-  searchInput.addEventListener("input", function () {
-    const query = this.value.toLowerCase().trim();
-    dashboardCards.forEach(card => {
-      const title = card.querySelector("h5").innerText.toLowerCase();
-      const value = card.querySelector("h2").innerText.toLowerCase();
-      card.style.display = title.includes(query) || value.includes(query) ? "block" : "none";
+  // Top products
+  const topBody = document.getElementById('topProductsBody');
+  topBody.innerHTML = '';
+  if (Array.isArray(data.topProducts) && data.topProducts.length) {
+    data.topProducts.forEach(p => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${p.name}</td><td>${p.ordersCount}</td><td>₱${Number(p.revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>`;
+      topBody.appendChild(tr);
     });
+  } else {
+    topBody.innerHTML = '<tr><td colspan="3" class="text-center">No product sales yet</td></tr>';
+  }
+
+  // Printing schedule
+  const scheduleBody = document.getElementById('scheduleBody');
+  scheduleBody.innerHTML = '';
+  if (Array.isArray(data.printingSchedule) && data.printingSchedule.length) {
+    data.printingSchedule.forEach(o => {
+      const itemsHtml = (o.items || []).map(i => `<li>${i.productName} × ${i.qty} — ₱${Number(i.subtotal || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</li>`).join('');
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-id', o.id);
+      tr.innerHTML = `<td>#${o.id}</td>
+                      <td>${o.customerName}</td>
+                      <td><ul style="list-style:none;margin:0;padding:0;">${itemsHtml}</ul></td>
+                      <td class="status">${o.status}</td>
+                      <td>${o.createdAt}</td>
+                      <td class="actions"><button class="btn-view">👁 View</button></td>`;
+      scheduleBody.appendChild(tr);
+    });
+  } else {
+    scheduleBody.innerHTML = '<tr><td colspan="6" class="text-center">No active orders</td></tr>';
+  }
+
+  // Low stocks details
+  const lowBody = document.getElementById('lowStocksBody');
+  lowBody.innerHTML = '';
+  if (Array.isArray(data.lowStocks) && data.lowStocks.length) {
+    data.lowStocks.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${s.productName}</td><td>${s.quantity}</td>`;
+      lowBody.appendChild(tr);
+    });
+  } else {
+    lowBody.innerHTML = '<tr><td colspan="2" class="text-center">No low stock items</td></tr>';
+  }
+}
+
+async function pollStats() {
+  try {
+    const res = await fetch('{{ path('app_dashboard_stats') }}', { cache: 'no-store' });
+    if (!res.ok) throw new Error('Network response was not ok');
+    const data = await res.json();
+    updateDashboardFromJson(data);
+  } catch (err) {
+    console.error('Failed to fetch dashboard stats:', err);
+  } finally {
+    pollTimer = setTimeout(pollStats, POLL_INTERVAL);
+  }
+}
+
+// Start poller on page load
+document.addEventListener('DOMContentLoaded', function () {
+  // Start the poll immediately (page already rendered with initial stats)
+  pollStats();
+
+  // Simple click handler for schedule view popup (delegated)
+  document.getElementById('scheduleTable').addEventListener('click', function (e) {
+    const btn = e.target.closest('.btn-view');
+    if (!btn) return;
+    const row = btn.closest('tr');
+    if (!row) return;
+
+    const id = row.dataset.id;
+    const createdAt = row.children[4].innerText;
+    const customer = row.children[1].innerText;
+    const itemsHtml = row.children[2].innerHTML;
+
+    const popup = document.getElementById('viewPopup');
+    document.getElementById('popupContent').innerHTML = `<strong>Order #${id}</strong><br><strong>Customer:</strong> ${customer}<br><strong>Created:</strong> ${createdAt}<br><strong>Items:</strong><ul style="margin:8px 0 0 0;padding:0;">${itemsHtml}</ul>`;
+    popup.style.display = 'block';
   });
 });
 </script>
+{% endblock %}
 {% endblock %}

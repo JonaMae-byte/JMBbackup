@@ -387,10 +387,13 @@ td:last-child {
                                             <i class="fas fa-edit"></i>
                                             Edit
                                         </a>
-                                        <a href="{{ path('app_product_delete', {'id': product.id}) }}" class="btn btn-delete">
-                                            <i class="fas fa-trash-alt"></i>
-                                            Delete
-                                        </a>
+                                        {% if is_granted('ROLE_ADMIN') %}
+                                        <form method="post" action="{{ path('app_product_delete', {'id': product.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+                                            <button class="btn btn-danger">Delete</button>
+                                        </form>
+                                        {% endif %}
+
                                     </div>
                                 </td>
                             </tr>

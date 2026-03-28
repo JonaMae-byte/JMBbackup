@@ -228,14 +228,22 @@ main {
 
             {# === Delete Form Outside Edit Form === #}
             {# === Delete Form Outside Edit Form === #}
-<div style="margin-top: 20px;">
-    {{ form_start(delete_form, {'attr': {'onsubmit': "return confirm('Sigurado ka ba nga gusto nimo i-delete kini nga category?');"}}) }}
-        <button type="submit" class="btn btn-delete">
-            <i class="fas fa-trash"></i>
-            Delete Category
-        </button>
-    {{ form_end(delete_form) }}
-</div>
+            
+            {% if is_granted('ROLE_ADMIN') %}
+            <div style="margin-top: 20px;">
+                {{ form_start(delete_form, {
+                    'attr': {
+                        'onsubmit': "return confirm('Sigurado ka ba nga gusto nimo i-delete kini nga category?');"
+                    }
+                }) }}
+                    <button type="submit" class="btn btn-delete">
+                        <i class="fas fa-trash"></i>
+                        Delete Category
+                    </button>
+                {{ form_end(delete_form) }}
+            </div>
+            {% endif %}
+
         </div>
     </div>
 </main>

@@ -1,0 +1,142 @@
+<style>
+/* ========= FORM STYLES ========= */
+.form-group {
+    margin-bottom: 28px;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #2d3748;
+    margin-bottom: 12px;
+}
+
+.form-label i {
+    font-size: 18px;
+}
+
+.form-control, .form-select {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+    background: white;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.12);
+}
+
+/* ========= SELECT DROPDOWN STYLING ========= */
+.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23007bff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 20px;
+    padding-right: 50px;
+    cursor: pointer;
+}
+
+.form-select:hover {
+    border-color: #007bff;
+}
+
+.form-select option {
+    padding: 12px;
+    font-size: 16px;
+}
+
+/* ========= HELPER TEXT ========= */
+.text-muted {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* ========= BUTTONS ========= */
+.btn {
+    padding: 16px 36px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.35);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.45);
+}
+
+/* ========= FORM FIELD WRAPPER ========= */
+.form-field {
+    position: relative;
+}
+</style>
+
+{{ form_start(form) }}
+
+<div class="form-group">
+    <label class="form-label">
+        <i class="fas fa-user"></i>
+        {{ form_label(form.username, null, {label_attr: {style: 'display: inline; margin: 0;'}}) }}
+    </label>
+    <div class="form-field">
+        {{ form_widget(form.username, {attr: {class: 'form-control', placeholder: 'Enter username'}}) }}
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="form-label">
+        <i class="fas fa-lock"></i>
+        {{ form_label(form.password, null, {label_attr: {style: 'display: inline; margin: 0;'}}) }}
+    </label>
+    <div class="form-field">
+        {{ form_widget(form.password, {attr: {class: 'form-control', placeholder: 'Enter password'}}) }}
+        <small class="text-muted">
+            <i class="fas fa-info-circle"></i> Leave blank when editing if you do not want to change password.
+        </small>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="form-label">
+        <i class="fas fa-shield-alt"></i>
+        {{ form_label(form.roles, null, {label_attr: {style: 'display: inline; margin: 0;'}}) }}
+    </label>
+    <div class="form-field">
+        {{ form_widget(form.roles, {attr: {class: 'form-select'}}) }}
+    </div>
+</div>
+
+<button class="btn btn-success">
+    <i class="fas fa-save"></i> {{ button_label }}
+</button>
+
+{{ form_end(form) }}

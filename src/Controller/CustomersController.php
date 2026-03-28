@@ -2,92 +2,106 @@
 
 namespace App\Controller;
 
+use App\Entity\User;
+use App\Repository\UserRepository;
+use App\Repository\OrderRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 
-final class CustomersController extends AbstractController
+#[Route('/admin/customers')]
+class CustomersController extends AbstractController
 {
-    // ===== CUSTOMER LIST PAGE =====
-    #[Route('/customers', name: 'app_customers')]
-    public function index(): Response
-    {
-        $customers = [
-            [
-                'id' => 1,
-                'name' => 'Maria Lopez',
-                'email' => 'maria.lopez@gmail.com',
-                'phone' => '09123456789',
-                'address' => 'Dumaguete City, Negros Oriental',
-                'lastOrder' => '2025-09-28',
-                'orders' => [
-                    ['id' => 1023, 'product' => 'Summer Dri-Fit Shirt', 'quantity' => 25, 'price' => 280],
-                ],
-            ],
-            [
-                'id' => 2,
-                'name' => 'Juan Dela Cruz',
-                'email' => 'juan.delacruz@yahoo.com',
-                'phone' => '09234567890',
-                'address' => 'Tampi, San Jose, Negros Oriental',
-                'lastOrder' => '2025-10-02',
-                'orders' => [
-                    ['id' => 1024, 'product' => 'Family Reunion Mug', 'quantity' => 10, 'price' => 150],
-                ],
-            ],
-        ];
+    #[Route('/', name: 'app_customers')]
+    public function index(
+        UserRepository $userRepo,
+        OrderRepository $orderRepo
+    ): Response {
+
+        $users = $userRepo->findAll();
+        $rows = [];
+
+        foreach ($users as $user) {
+
+            // GET ORDERS
+            $orders = $orderRepo->findBy(['user' => $user], ['createdAt' => 'DESC']);
+
+            // HIDE users with 0 orders
+            if (count($orders) === 0) {
+                continue;
+            }
+
+            // HIDE admin if ang admin walay order
+            if (in_array('ROLE_ADMIN', $user->getRoles()) && count($orders) === 0) {
+                continue;
+            }
+
+            // Compute summary
+            $totalOrders = count($orders);
+            $totalSpent = 0;
+            $lastOrderDate = null;
+
+            foreach ($orders as $order) {
+                foreach ($order->getOrderItems() as $item) {
+                    $subtotal = $item->getSubtotal() ?? ($item->getPrice() * $item->getQuantity());
+                    $totalSpent += $subtotal;
+                }
+            }
+
+            if ($totalOrders > 0) {
+                $lastOrderDate = $orders[0]->getCreatedAt();
+            }
+
+            // Add row
+            $rows[] = [
+                'user' => $user,
+                'totalOrders' => $totalOrders,
+                'totalSpent' => $totalSpent,
+                'lastOrderDate' => $lastOrderDate,
+            ];
+        }
 
         return $this->render('customers/index.html.twig', [
-            'customers' => $customers,
-            'customer' => null,
+            'rows' => $rows
+        ]);
+
+
+        return $this->render('customers/index.html.twig', [
+            'rows' => $rows
         ]);
     }
 
-    // ===== CUSTOMER DETAIL VIEW =====
-    #[Route('/customers/view/{id}', name: 'customer_view')]
-    public function view(int $id): Response
+    #[Route('/{id}/orders', name: 'customer_orders')]
+    public function orders(User $user): Response
     {
-        $customers = [
-            [
-                'id' => 1,
-                'name' => 'Maria Lopez',
-                'email' => 'maria.lopez@gmail.com',
-                'phone' => '09123456789',
-                'address' => 'Dumaguete City, Negros Oriental',
-                'lastOrder' => '2025-09-28',
-                'orders' => [
-                    ['id' => 1023, 'product' => 'Summer Dri-Fit Shirt', 'quantity' => 25, 'price' => 280],
-                ],
-            ],
-            [
-                'id' => 2,
-                'name' => 'Juan Dela Cruz',
-                'email' => 'juan.delacruz@yahoo.com',
-                'phone' => '09234567890',
-                'address' => 'Tampi, San Jose, Negros Oriental',
-                'lastOrder' => '2025-10-02',
-                'orders' => [
-                    ['id' => 1024, 'product' => 'Family Reunion Mug', 'quantity' => 10, 'price' => 150],
-                ],
-            ],
-        ];
-
-        // Find the matching customer
-        $customer = null;
-        foreach ($customers as $c) {
-            if ($c['id'] == $id) {
-                $customer = $c;
-                break;
-            }
-        }
-
-        if (!$customer) {
-            throw $this->createNotFoundException('Customer not found.');
-        }
-
-        return $this->render('customers/index.html.twig', [
-            'customers' => null,
-            'customer' => $customer,
+        return $this->render('customers/orders.html.twig', [
+            'user' => $user,
+            'orders' => $user->getOrders(),
         ]);
+    }
+
+    
+
+    #[Route('/delete/{id}', name: 'customer_delete', methods: ['POST'])]
+    public function delete(
+        int $id,
+        UserRepository $userRepo,
+        EntityManagerInterface $em
+    ): RedirectResponse {
+
+        $user = $userRepo->find($id);
+
+        if (!$user) {
+            $this->addFlash('error', 'Customer not found.');
+            return $this->redirectToRoute('app_customers');
+        }
+
+        $em->remove($user);
+        $em->flush();
+
+        $this->addFlash('success', 'Customer deleted successfully.');
+        return $this->redirectToRoute('app_customers');
     }
 }

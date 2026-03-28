@@ -308,55 +308,71 @@ td {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td><strong>#1023</strong></td>
-                        <td>Maria Lopez</td>
-                        <td>Summer Dri-Fit Shirt</td>
-                        <td>25</td>
-                        <td><span class="priority-rush">RUSH</span></td>
-                        <td class="status status-pending">Pending</td>
-                        <td>
-                            <div class="actions">
-                                <button class="btn btn-view">
-                                    <i class="fas fa-eye"></i>
-                                    View
-                                </button>
-                                <button class="btn btn-process">
-                                    <i class="fas fa-cog"></i>
-                                    Process
-                                </button>
-                                <button class="btn btn-done">
-                                    <i class="fas fa-check"></i>
-                                    Done
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>#1024</strong></td>
-                        <td>Juan Dela Cruz</td>
-                        <td>Family Reunion Mug</td>
-                        <td>10</td>
-                        <td><span class="priority-normal">Normal</span></td>
-                        <td class="status status-processing">Printing</td>
-                        <td>
-                            <div class="actions">
-                                <button class="btn btn-view">
-                                    <i class="fas fa-eye"></i>
-                                    View
-                                </button>
-                                <button class="btn btn-process">
-                                    <i class="fas fa-cog"></i>
-                                    Process
-                                </button>
-                                <button class="btn btn-done">
-                                    <i class="fas fa-check"></i>
-                                    Done
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
+    {% for order in orders %}
+        <tr data-order-id="{{ order.id }}">
+            <td><strong>#{{ order.id }}</strong></td>
+            <td>{{ order.customerName }}</td>
+
+            <td>
+                {% if order.orderItems|length > 0 %}
+                    {{ order.orderItems|first.product.name }}
+                {% else %}
+                    <em>No Items</em>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if order.orderItems|length > 0 %}
+                    {{ order.orderItems|first.quantity }}
+                {% else %}
+                    0
+                {% endif %}
+            </td>
+
+            <td>
+                <span class="priority-normal">Normal</span>
+            </td>
+
+            <td class="status 
+                {% if order.status == 'Pending' %}status-pending
+                {% elseif order.status == 'Processing' %}status-processing
+                {% elseif order.status == 'Completed' %}status-completed
+                {% endif %}
+            ">
+                {{ order.status }}
+            </td>
+
+            <td>
+                <div class="actions">
+
+                    <!-- REMOVED VIEW BUTTON -->
+
+                    <a href="{{ path('order_process', {id: order.id}) }}" 
+                    class="btn btn-warning"
+                    {% if order.status != 'Pending' %}disabled{% endif %}>
+                    <i class="fas fa-cog"></i> Process
+                    </a>
+
+                    <a href="{{ path('order_done', {id: order.id}) }}" 
+                    class="btn btn-success"
+                    {% if order.status == 'Completed' %}disabled{% endif %}>
+                    <i class="fas fa-check"></i> Done
+                    </a>
+
+                    <a href="{{ path('order_cancel', {id: order.id}) }}" 
+                    class="btn btn-danger"
+                    onclick="return confirm('Cancel this order?');">
+                    <i class="fas fa-times-circle"></i> Cancel
+                    </a>
+
+                </div>
+            </td>
+
+        </tr>
+    {% endfor %}
+</tbody>
+
+
             </table>
         </div>
     </div>
@@ -392,10 +408,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // View Button with popup
         btnView.addEventListener('click', () => {
-            const orderId = row.querySelector('td:first-child').textContent;
-            const customer = row.children[1].textContent;
-            const design = row.children[2].textContent;
-            const quantity = row.children[3].textContent;
+            const orderId = row.dataset.orderId;
+            const customer = row.children[1].textContent.trim();
+            const design = row.children[2].textContent.trim();
+            const quantity = row.children[3].textContent.trim();
             const priority = row.children[4].textContent.trim();
             const status = row.children[5].textContent.trim();
 

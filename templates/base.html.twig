@@ -192,6 +192,15 @@
             z-index: 1;
         }
 
+        /* When user is not logged in, remove margin and hide sidebar */
+        body:not(.logged-in) main {
+            margin-left: 0;
+        }
+
+        body:not(.logged-in) .sidebar {
+            display: none;
+        }
+
         /* ========= TOPBAR ========= */
         .topbar {
             background: rgba(255, 255, 255, 0.95);
@@ -291,19 +300,34 @@
         </style>
     {% endblock %}
 </head>
-<body>
 
+<body{% if app.user %} class="logged-in"{% endif %}>
+
+    {# Show sidebar ONLY to ADMIN or STAFF. Regular USER will NOT see sidebar. #}
+    {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_STAFF') %}
     <div class="sidebar">
         <div class="logo-container">
             <img src="{{ asset('SADlogo.png') }}" alt="Logo">
             <span class="logo-text">JMB Prints</span>
         </div>
+
         <nav class="nav-container">
             <a href="{{ path('app_dashboard') }}" class="active">
                 <i class="fas fa-home"></i>
                 <span>Dashboard</span>
             </a>
-            <a href="{{ path('orders') }}">
+
+
+            {% if is_granted('ROLE_ADMIN') %}
+           <a href="{{ path('user_management_index') }}">
+                <i class="fas fa-users-cog"></i>
+                <span>User Management</span>
+            </a>
+            {% endif %}
+
+
+
+            <a href="{{ path('orders_index') }}">
                 <i class="fas fa-shopping-bag"></i>
                 <span>Orders</span>
             </a>
@@ -319,18 +343,33 @@
                 <i class="fas fa-box"></i>
                 <span>Stocks</span>
             </a>
-            <a href="{{ path('app_promo') }}">
-                <i class="fas fa-tags"></i>
-                <span>Promos</span>
-            </a>
+           
             <a href="{{ path('app_customers') }}">
                 <i class="fas fa-users"></i>
                 <span>Customers</span>
             </a>
+            <a href="{{ path('app_ordering') }}">
+                <i class="fas fa-cart-arrow-down"></i>
+                <span>Ordering</span>
+            </a>
+
            
-            
+
+            <a href="{{ path('app_activity_log') }}">
+                <i class="fas fa-history"></i>
+                <span>Activity Log</span>
+            </a>
         </nav>
     </div>
+    {% endif %}
+
+
+
+
+
+
+            
+
 
     {% block navbar %}{% endblock %}
 

@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Category;
+use App\Entity\ActivityLog;
 use App\Form\CategoryType;
 use App\Repository\CategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -31,8 +32,20 @@ final class CategoryController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // persist category
             $entityManager->persist($category);
+
+            // create activity log
+            $log = new ActivityLog();
+            $log->setAction('Create Category');
+            $log->setDetails('Category created: ' . $category->getName() . ' (ID: ' . ($category->getId() ?? 'n/a') . ')');
+            $log->setUser($this->getUser()?->getUserIdentifier() ?? 'Unknown');
+            $log->setCreatedAt(new \DateTimeImmutable());
+            $entityManager->persist($log);
+
+            // single flush for both
             $entityManager->flush();
+
             $this->addFlash('success', '✅ Category created successfully.');
             return $this->redirectToRoute('app_category_index');
         }
@@ -64,7 +77,17 @@ final class CategoryController extends AbstractController
             ->getForm();
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // category is managed; just flush after persisting log
+            // create activity log
+            $log = new ActivityLog();
+            $log->setAction('Edit Category');
+            $log->setDetails('Category updated: ' . $category->getName() . ' (ID: ' . $category->getId() . ')');
+            $log->setUser($this->getUser()?->getUserIdentifier() ?? 'Unknown');
+            $log->setCreatedAt(new \DateTimeImmutable());
+            $entityManager->persist($log);
+
             $entityManager->flush();
+
             $this->addFlash('success', '✅ Category updated successfully.');
             return $this->redirectToRoute('app_category_index');
         }
@@ -72,31 +95,42 @@ final class CategoryController extends AbstractController
         return $this->render('category/edit.html.twig', [
             'category' => $category,
             'form' => $form->createView(),
-            'delete_form' => $deleteForm->createView(), // Pass delete form to Twig
+            'delete_form' => $deleteForm->createView(),
         ]);
     }
 
     #[Route('/{id}/delete', name: 'app_category_delete', methods: ['POST'])]
-public function delete(Request $request, Category $category, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, Category $category, EntityManagerInterface $entityManager): Response
+    {
+        // Validate CSRF token
+        $token = $request->request->get('_token');
+        if (!$this->isCsrfTokenValid('delete'.$category->getId(), $token)) {
+            $this->addFlash('error', '⚠️ Invalid CSRF token. Deletion failed.');
+            return $this->redirectToRoute('app_category_index');
+        }
 
-{
-    // Validate CSRF token
-    $token = $request->request->get('_token');
-    if (!$this->isCsrfTokenValid('delete'.$category->getId(), $token)) {
-        $this->addFlash('error', '⚠️ Invalid CSRF token. Deletion failed.');
-        return $this->redirectToRoute('app_category_index');
-    }
+        // Check if category has linked products
+        if ($category->getProducts()->count() > 0) {
+            $this->addFlash('error', '⚠️ Cannot delete this category because it still has products.');
+            return $this->redirectToRoute('app_category_index');
+        }
 
-    // Check if category has linked products
-    if ($category->getProducts()->count() > 0) {
-        $this->addFlash('error', '⚠️ Cannot delete this category because it still has products.');
-    } else {
+        // Create activity log BEFORE remove so we still have the category data
+        $log = new ActivityLog();
+        $log->setAction('Edit Category');
+        $log->setDetails('Category updated: ' . $category->getName() . ' (ID: ' . $category->getId() . ')');
+        $log->setUser($this->getUser()?->getUsername() ?? 'Unknown');
+        $log->setCreatedAt(new \DateTimeImmutable());
+        $entityManager->persist($log);
+        $entityManager->flush();
+
+
+        // remove and flush both log + removal in single transaction
         $entityManager->remove($category);
         $entityManager->flush();
+
         $this->addFlash('success', '✅ Category deleted successfully.');
+
+        return $this->redirectToRoute('app_category_index');
     }
-
-    return $this->redirectToRoute('app_category_index');
-}
-
 }
